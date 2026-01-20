@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimauxPourTous</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='styles/styles.css') }}">
+</head>
+<body>
+<header>
+    <h1>AnimauxPourTous</h1>
+    <div class="center" onclick="toggleSearchBar()">
+        <img src="loupe.jpg" alt="Loupe" class="loupe">
+    </div>
+    <nav class="navigation">
+        <a href="#Animauxdisponibles">Animaux disponibles</a>
+        <a href="#Miseenadoption">Mise en adoption</a>
+    </nav>
+    {% include 'search_form.html' %}
+</header>
+<img src="images.jpg" alt="Image d'animal">
+<div id="Animauxdisponibles">
+    <h1 class="center">Voici les animaux disponibles</h1>
+    <ul>
+        {% for animal in animaux %}
+        <li>
+            <p> Je m'appelle {{ animal.nom }} </p>
+            <p>Je suis un {{ animal.espece }}</p>
+            <a href="{{ url_for('details_animal', animal_id=animal.id) }}">Veux-tu voir mes informations?</a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+<h1 class="center">Mettez un animal en adoption</h1>
+{% include 'form.html' %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<footer>AnimauxPourTous</footer>
+</body>
+</html>
+
+
